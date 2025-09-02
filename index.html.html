@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReturnTrip Courier • Kerala</title>
+  <meta name="description" content="Turn empty return trips into income for drivers and cost savings for businesses. Kerala-focused courier matching." />
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#101114;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --border:#eef0f4;
+      --accent1:#ff2e77; /* magenta */
+      --accent2:#ff6fb1; /* pink */
+      --accent3:#ffd1e6; /* soft */
+      --ok:#16a34a;
+      --warn:#ca8a04;
+      --err:#dc2626;
+      --shadow:0 10px 25px rgba(17,17,26,.08), 0 5px 10px rgba(17,17,26,.05);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Helvetica,Arial,sans-serif;}
+    a{color:inherit}
+    .container{max-width:1200px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 6px 16px rgba(255,46,119,.25)}
+    .navlinks{display:flex;gap:18px;flex-wrap:wrap}
+    .navlinks a{padding:8px 12px;border-radius:10px;border:1px solid transparent}
+    .navlinks a:hover{border-color:var(--accent3);background:#fff8fc}
+
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:36px 0}
+    .hero h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:6px 0}
+    .sub{color:var(--muted);font-size:clamp(14px,2.1vw,17px)}
+    .pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:8px 14px;border:1px solid var(--border);background:#fff}
+    .badge{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 0 0 4px #ffe6f1}
+    .cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn{border:none;padding:12px 16px;border-radius:14px;font-weight:700;cursor:pointer;transition:.2s transform;box-shadow:var(--shadow)}
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{color:white;background:linear-gradient(135deg,var(--accent1),var(--accent2))}
+    .btn-ghost{background:#fff;border:1px solid var(--border)}
+
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .card h3{margin:0 0 8px 0}
+    .grid{display:grid;gap:20px}
+    .grid.cols-2{grid-template-columns:1fr 1fr}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.grid.cols-2,.grid.cols-3{grid-template-columns:1fr}}
+
+    .form{padding:18px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    @media (max-width:760px){.row,.row-3{grid-template-columns:1fr}}
+    label{display:block;font-size:12px;color:#555;margin:8px 0 6px}
+    input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:#fff}
+    input:focus,select:focus,textarea:focus{outline:none;border-color:#ffc3dd;box-shadow:0 0 0 4px #ffebf5}
+    .help{font-size:12px;color:var(--muted)}
+
+    .section{padding:28px 0}
+    .section h2{font-size:24px;margin:0 0 12px}
+
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff;border:1px solid var(--border)}
+    .chip .dot{width:8px;height:8px;border-radius:999px;background:linear-gradient(135deg,var(--accent1),var(--accent2))}
+
+    .matches{padding:0}
+    .match{display:grid;grid-template-columns:1fr .8fr .5fr .3fr;gap:10px;align-items:center;padding:14px;border-bottom:1px dashed var(--border)}
+    .score{font-weight:800}
+    .score.good{color:var(--ok)}
+    .score.mid{color:var(--warn)}
+    .score.low{color:var(--err)}
+    .muted{color:var(--muted)}
+
+    details{border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff}
+    summary{cursor:pointer;font-weight:600}
+
+    footer{margin-top:24px;padding:28px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+
+    .table{width:100%;border-collapse:collapse}
+    .table th,.table td{padding:10px;border-bottom:1px solid var(--border);text-align:left}
+
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;background:#fff0f6;border:1px solid #ffd9ea;color:#aa0e4a;font-weight:600;font-size:12px}
+    .mono{font-variant-numeric:tabular-nums}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container">
+      <div class="brand"><div class="logo"></div><span>ReturnTrip Courier • Kerala</span></div>
+      <div class="navlinks">
+        <a href="#drivers">Drivers</a>
+        <a href="#shipments">Businesses</a>
+        <a href="#matches">Live Matches</a>
+        <a href="#how">How it works</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="pill"><span class="badge"></span><span>Kerala‑focused return‑trip logistics</span></span>
+        <h1>Turn <em>empty return trips</em> into income. Reduce delivery cost for Kerala businesses.</h1>
+        <p class="sub">Drivers post their route, time window, and vehicle. Businesses post shipment needs. Our lightweight AI matcher pairs them instantly—optimizing for timing, route fit, and capacity.</p>
+        <div class="cta">
+          <a href="#drivers"><button class="btn btn-primary">I’m a Driver – Post Return Trip</button></a>
+          <a href="#shipments"><button class="btn btn-ghost">I’m a Business – Request Pickup</button></a>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <span class="chip"><span class="dot"></span><span>No external maps/API needed</span></span>
+          <span class="chip"><span class="dot"></span><span>LocalStorage demo — no backend yet</span></span>
+          <span class="chip"><span class="dot"></span><span>Return‑trip discount calculator</span></span>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px">
+        <h3 style="margin-top:0">Quick Profit Calculator</h3>
+        <div class="row">
+          <div>
+            <label for="calcVehicle">Vehicle Type</label>
+            <select id="calcVehicle">
+              <option>Bike</option>
+              <option>Pickup</option>
+              <option>Mini Truck</option>
+              <option>Lorry</option>
+              <option>Reefer</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcDistance">Estimated Distance (km)</label>
+            <input type="number" id="calcDistance" min="1" value="100" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="calcReturn">Return Trip?</label>
+            <select id="calcReturn">
+              <option value="yes">Yes (25% discount)</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcWeight">Load Weight (kg)</label>
+            <input type="number" id="calcWeight" min="1" value="300" />
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-primary" id="calcBtn">Estimate</button>
+          <div id="calcOut" class="help"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="drivers" class="section">
+      <h2>Post Return Trip (Drivers)</h2>
+      <div class="grid cols-2">
+        <form id="driverForm" class="card form" autocomplete="off">
+          <h3>Trip Details</h3>
+          <div class="row">
+            <div>
+              <label>Driver Name</label>
+              <input required name="driverName" placeholder="Anand" />
+            </div>
+            <div>
+              <label>Contact (phone or email)</label>
+              <input required name="driverContact" placeholder="Phone/Email" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Vehicle Type</label>
+              <select name="vehicleType" required>
+                <option>Bike</option>
+                <option>Pickup</option>
+                <option>Mini Truck</option>
+                <option>Lorry</option>
+                <option>Reefer</option>
+              </select>
+            </div>
+            <div>
+              <label>Capacity (kg)</label>
+              <input type="number" name="capacityKg" min="10" value="500" required />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>From (District)</label>
+              <select name="fromDistrict" required class="district"></select>
+            </div>
+            <div>
+              <label>To (District)</label>
+              <select name="toDistrict" required class="district"></select>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Depart Window Start</label>
+              <input type="datetime-local" name="departStart" required />
+            </div>
+            <div>
+              <label>Return Window End</label>
+              <input type="datetime-local" name="returnEnd" required />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>Estimated Distance (km)</label>
+              <input type="number" name="distanceKm" min="1" value="120" required />
+            </div>
+            <div>
+              <label>Cold‑Chain Capable?</label>
+              <select name="coldChain">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label>Notes</label>
+            <textarea name="notes" rows="2" placeholder="Space for 8 medium boxes…"></textarea>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button class="btn btn-primary" type="submit">Post Trip</button>
+            <button class="btn btn-ghost" type="reset">Reset</button>
+          </div>
+          <p class="help">Tip: Use a realistic window for depart/return so the AI matcher can time‑fit shipments.</p>
+        </form>
+
+        <div class="card" style="padding:18px">
+          <h3>Your Posted Trips</h3>
+          <table class="table" id="driverTable">
+            <thead><tr><th>Driver</th><th>Route</th><th>Window</th><th>Vehicle</th><th>Capacity</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button id="seedDemo" class="btn btn-ghost">Load Demo Data</button>
+            <button id="clearDrivers" class="btn btn-ghost">Clear Drivers</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shipments" class="section">
+      <h2>Request Shipment (Businesses)</h2>
+      <div class="grid cols-2">
+        <form id="shipForm" class="card form" autocomplete="off">
+          <h3>Shipment Details</h3>
+          <div class="row">
+            <div>
+              <label>Business Name</label>
+              <input required name="bizName" placeholder="Kallada Foods" />
+            </div>
+            <div>
+              <label>Contact (phone or email)</label>
+              <input required name="bizContact" placeholder="Phone/Email" />
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <label>From (District)</label>
+              <select name="fromDistrict" required class="district"></select>
+            </div>
+            <div>
+              <label>To (District)</label>
+              <select name="toDistrict" required class="district"></select>
+            </div>
+          </div>
+          <div class="row-3">
+            <div>
+              <label>Ready After</label>
+              <input type="datetime-local" name="readyAfter" required />
+            </div>
+            <div>
+              <label>Deliver By</label>
+              <input type="datetime-local" name="deliverBy" required />
+            </div>
+            <div>
+              <label>Flexible Window (mins)</label>
+              <input type="number" name="flexMins" min="0" value="60" />
+            </div>
+          </div>
+          <div class="row-3">
+            <div>
+              <label>Weight (kg)</label>
+              <input type="number" name="weightKg" min="1" value="300" required />
+            </div>
+            <div>
+              <label>Estimated Distance (km)</label>
+              <input type="number" name="distanceKm" min="1" value="120" required />
+            </div>
+            <div>
+              <label>Cold‑Chain Needed?</label>
+              <select name="needCold">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label>Notes</label>
+            <textarea name="notes" rows="2" placeholder="Bags of spices; stackable; fragile rating low"></textarea>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button class="btn btn-primary" type="submit">Post Shipment</button>
+            <button class="btn btn-ghost" type="reset">Reset</button>
+          </div>
+          <p class="help">We use your time window + route to find the best priced return‑trip fit.</p>
+        </form>
+
+        <div class="card" style="padding:18px">
+          <h3>Your Shipment Requests</h3>
+          <table class="table" id="shipTable">
+            <thead><tr><th>Business</th><th>Route</th><th>Window</th><th>Weight</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <button id="clearShips" class="btn btn-ghost">Clear Shipments</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="matches" class="section">
+      <h2>Live Matches (AI‑assisted)</h2>
+      <div class="card matches" id="matchList">
+        <!-- Matches injected here -->
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn btn-ghost" id="recalc">Recalculate Matches</button>
+        <span class="help">Scores reflect timing overlap, route fit, and capacity utilization. ≥70 is excellent.</span>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <h2>How it works</h2>
+      <div class="grid cols-3">
+        <div class="card" style="padding:18px">
+          <h3>1) Post</h3>
+          <p>Drivers add return‑trip windows & capacity. Businesses add shipment windows & weight. Kerala districts keep it simple.</p>
+          <span class="tag">Privacy‑first (no maps/API)</span>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>2) Match</h3>
+          <p>The AI scorer (client‑side for this demo) weights time overlap, route fit, and capacity margin to suggest pairs.</p>
+          <span class="tag">Cold‑chain compatibility</span>
+        </div>
+        <div class="card" style="padding:18px">
+          <h3>3) Connect</h3>
+          <p>Click <em>Connect</em> to reveal contacts and finalize price using the built‑in calculator with a return‑trip discount.</p>
+          <span class="tag">Transparent pricing</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <details>
+          <summary>What makes the matcher “AI”?</summary>
+          <p>For the prototype, we use a transparent scoring rubric; in production, you can upgrade to a learned model that considers historical accept rates, road congestion, and micro‑windows to improve precision.</p>
+        </details>
+        <details>
+          <summary>How do I deploy this?</summary>
+          <p>Save this file as <code>index.html</code> and host on Netlify, Vercel, GitHub Pages, or any static server. Add a backend later for authentication, payments, KYC, and real‑time updates.</p>
+        </details>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container" style="padding:0">
+        Built for Kerala return‑trip logistics • Prototype UI © 2025
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // ------- Kerala districts ---------
+    const DISTRICTS = [
+      'Thiruvananthapuram','Kollam','Pathanamthitta','Alappuzha','Kottayam','Idukki','Ernakulam','Thrissur','Palakkad','Malappuram','Kozhikode','Wayanad','Kannur','Kasaragod'
+    ];
+
+    // ------- Pricing model (demo) ---------
+    const RATE_PER_KM = { 'Bike':7, 'Pickup':18, 'Mini Truck':24, 'Lorry':34, 'Reefer':40 };
+    const COST_PER_KM = { 'Bike':2.5, 'Pickup':8, 'Mini Truck':12, 'Lorry':22, 'Reefer':25 };
+
+    // ------- State ---------
+    let drivers = JSON.parse(localStorage.getItem('rtc_drivers')||'[]');
+    let shipments = JSON.parse(localStorage.getItem('rtc_shipments')||'[]');
+
+    // ------- Helpers ---------
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => [...document.querySelectorAll(sel)];
+    const fmtDT = v => new Date(v).toLocaleString();
+    const id = () => 'id'+Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+
+    function save(){
+      localStorage.setItem('rtc_drivers',JSON.stringify(drivers));
+      localStorage.setItem('rtc_shipments',JSON.stringify(shipments));
+    }
+
+    function fillDistricts(){
+      $$('.district').forEach(sel=>{
+        sel.innerHTML = DISTRICTS.map(d=>`<option>${d}</option>`).join('');
+      });
+    }
+
+    function maskContact(v){
+      if(!v) return '';
+      if(/@/.test(v)){ const [u,dom]=v.split('@'); return u.slice(0,2)+'***@'+dom; }
+      return v.slice(0,3)+'****'+v.slice(-2);
+    }
+
+    function removeDriver(dId){ drivers = drivers.filter(d=>d.id!==dId); save(); renderDrivers(); renderMatches(); }
+    function removeShipment(sId){ shipments = shipments.filter(s=>s.id!==sId); save(); renderShipments(); renderMatches(); }
+
+    function renderDrivers(){
+      const tb = $('#driverTable tbody');
+      tb.innerHTML = drivers.map(d=>`
+        <tr>
+          <td><strong>${d.driverName}</strong><div class="help">${maskContact(d.driverContact)}</div></td>
+          <td>${d.fromDistrict} → ${d.toDistrict}</td>
+          <td class="mono">${fmtDT(d.departStart)} — ${fmtDT(d.returnEnd)}</td>
+          <td>${d.vehicleType}</td>
+          <td>${d.capacityKg} kg</td>
+          <td><button class="btn btn-ghost" data-del-driver="${d.id}">Delete</button></td>
+        </tr>`).join('') || `<tr><td colspan="6" class="help">No trips yet.</td></tr>`;
+      $$('#driverTable [data-del-driver]').forEach(btn=>btn.onclick=()=>removeDriver(btn.dataset.delDriver));
+    }
+
+    function renderShipments(){
+      const tb = $('#shipTable tbody');
+      tb.innerHTML = shipments.map(s=>`
+        <tr>
+          <td><strong>${s.bizName}</strong><div class="help">${maskContact(s.bizContact)}</div></td>
+          <td>${s.fromDistrict} → ${s.toDistrict}</td>
+          <td class="mono">${fmtDT(s.readyAfter)} — ${fmtDT(s.deliverBy)}</td>
+          <td>${s.weightKg} kg</td>
+          <td><button class="btn btn-ghost" data-del-ship="${s.id}">Delete</button></td>
+        </tr>`).join('') || `<tr><td colspan="5" class="help">No shipments yet.</td></tr>`;
+      $$('#shipTable [data-del-ship]').forEach(btn=>btn.onclick=()=>removeShipment(btn.dataset.delShip));
+    }
+
+    // ------- Matching (rule-based AI) ---------
+    function timeOverlapScore(d, s){
+      const dStart = new Date(d.departStart).getTime();
+      const dEnd = new Date(d.returnEnd).getTime();
+      const sStart = new Date(s.readyAfter).getTime();
+      const sEnd = new Date(s.deliverBy).getTime();
+      // allow shipment flexibility minutes both sides
+      const pad = (Number(s.flexMins)||0)*60*1000;
+      const latestStart = Math.max(dStart, sStart - pad);
+      const earliestEnd = Math.min(dEnd, sEnd + pad);
+      const overlap = Math.max(0, earliestEnd - latestStart);
+      const dSpan = Math.max(1, dEnd - dStart);
+      return Math.min(1, overlap / dSpan); // 0..1
+    }
+
+    function routeScore(d, s){
+      let score = 0;
+      if(d.fromDistrict === s.fromDistrict) score += 0.35;
+      if(d.toDistrict === s.toDistrict) score += 0.35;
+      // allow near-inverse as partial credit (backhaul)
+      if(d.fromDistrict === s.toDistrict) score += 0.15;
+      if(d.toDistrict === s.fromDistrict) score += 0.15;
+      return Math.min(1, score);
+    }
+
+    function capacityScore(d, s){
+      const r = (s.weightKg||0) / Math.max(1, d.capacityKg||1);
+      if(r<=0) return 0;
+      if(r>1) return -1; // cannot carry
+      // prefer 60-90% utilization
+      const diff = Math.abs(0.75 - r); // 0 best
+      return Math.max(0, 1 - diff/0.75);
+    }
+
+    function coldChainCompatible(d, s){
+      return (s.needCold === 'yes') ? (d.coldChain === 'yes') : true;
+    }
+
+    function aiScore(d, s){
+      if(!coldChainCompatible(d,s)) return 0;
+      const t = timeOverlapScore(d,s);      // 0..1
+      const r = routeScore(d,s);            // 0..1
+      const c = capacityScore(d,s);         // -1..1
+      // Weighted sum -> 0..100
+      let score = (t*0.45 + r*0.35 + Math.max(0,c)*0.20) * 100;
+      // penalty if capacity insufficient
+      if(c<0) score = 0;
+      return Math.round(score);
+    }
+
+    function estimatePrice(vehicle, distanceKm, isReturn){
+      const rate = RATE_PER_KM[vehicle] || 18;
+      const cost = COST_PER_KM[vehicle] || 8;
+      const disc = isReturn ? 0.75 : 1; // 25% off for return
+      const price = Math.max(0, distanceKm*rate*disc);
+      const driverCost = Math.max(0, distanceKm*cost);
+      const profit = Math.max(0, price - driverCost);
+      return {price, driverCost, profit};
+    }
+
+    function renderMatches(){
+      const box = $('#matchList');
+      const rows = [];
+      for(const s of shipments){
+        const scored = drivers.map(d=>({d,score:aiScore(d,s)})).sort((a,b)=>b.score-a.score).slice(0,5);
+        const items = scored.map(({d,score})=>{
+          const cls = score>=70? 'good' : score>=45? 'mid' : 'low';
+          const est = estimatePrice(d.vehicleType, Number(s.distanceKm||d.distanceKm||100), true);
+          return `<div class="match">
+            <div>
+              <div><strong>${s.bizName}</strong> <span class="muted">${s.fromDistrict} → ${s.toDistrict}</span></div>
+              <div class="help mono">${fmtDT(s.readyAfter)} — ${fmtDT(s.deliverBy)}</div>
+            </div>
+            <div>
+              <div><strong>${d.driverName}</strong> <span class="muted">${d.fromDistrict} → ${d.toDistrict}</span></div>
+              <div class="help mono">${fmtDT(d.departStart)} — ${fmtDT(d.returnEnd)} • ${d.vehicleType} • ${d.capacityKg}kg${d.coldChain==='yes'?' • cold‑chain':''}</div>
+            </div>
+            <div class="muted">
+              <div>Est. Price ₹<span class="mono">${Math.round(est.price)}</span></div>
+              <div class="help">Driver profit ~ ₹<span class="mono">${Math.round(est.profit)}</span></div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;justify-content:flex-end">
+              <span class="score ${cls}">${score}</span>
+              <button class="btn btn-primary" data-connect="${d.id}|${s.id}">Connect</button>
+            </div>
+          </div>`;
+        }).join('');
+        rows.push(items || `<div class="match"><div class="help">No strong matches yet for <strong>${s.bizName}</strong>. Add more drivers or widen time window.</div></div>`);
+      }
+      box.innerHTML = rows.join('') || `<div class="match"><div class="help">Post at least one driver trip and one shipment to see suggestions.</div></div>`;
+      // wire connect buttons
+      $$('#matchList [data-connect]').forEach(btn=>{
+        btn.onclick = () => {
+          const [dId,sId] = btn.dataset.connect.split('|');
+          const d = drivers.find(x=>x.id===dId); const s = shipments.find(x=>x.id===sId);
+          if(!d || !s) return;
+          alert(`Exchange Contacts\n\nDriver: ${d.driverName} — ${d.driverContact}\nBusiness: ${s.bizName} — ${s.bizContact}`);
+        };
+      });
+    }
+
+    // ------- Forms ---------
+    $('#driverForm').onsubmit = e =>{
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(e.target).entries());
+      const d = {
+        id:id(),
+        driverName:f.driverName.trim(),
+        driverContact:f.driverContact.trim(),
+        vehicleType:f.vehicleType, capacityKg:Number(f.capacityKg||0),
+        fromDistrict:f.fromDistrict, toDistrict:f.toDistrict,
+        departStart:f.departStart, returnEnd:f.returnEnd,
+        distanceKm:Number(f.distanceKm||0), coldChain:f.coldChain||'no',
+        notes:f.notes?.trim()||''
+      };
+      if(!d.driverName||!d.driverContact) return alert('Please fill driver name & contact');
+      if(new Date(d.departStart)>=new Date(d.returnEnd)) return alert('Return window end must be after depart start');
+      drivers.unshift(d); save(); renderDrivers(); renderMatches(); e.target.reset();
+    };
+
+    $('#shipForm').onsubmit = e =>{
+      e.preventDefault();
+      const f = Object.fromEntries(new FormData(e.target).entries());
+      const s = {
+        id:id(),
+        bizName:f.bizName.trim(), bizContact:f.bizContact.trim(),
+        fromDistrict:f.fromDistrict, toDistrict:f.toDistrict,
+        readyAfter:f.readyAfter, deliverBy:f.deliverBy,
+        flexMins:Number(f.flexMins||0), weightKg:Number(f.weightKg||0),
+        distanceKm:Number(f.distanceKm||0), needCold:f.needCold||'no',
+        notes:f.notes?.trim()||''
+      };
+      if(!s.bizName||!s.bizContact) return alert('Please fill business name & contact');
+      if(new Date(s.readyAfter)>=new Date(s.deliverBy)) return alert('Deliver‑by must be after ready‑after time');
+      shipments.unshift(s); save(); renderShipments(); renderMatches(); e.target.reset();
+    };
+
+    // ------- Demo data / controls ---------
+    $('#clearDrivers').onclick = ()=>{ drivers=[]; save(); renderDrivers(); renderMatches(); };
+    $('#clearShips').onclick   = ()=>{ shipments=[]; save(); renderShipments(); renderMatches(); };
+    $('#recalc').onclick = renderMatches;
+
+    $('#seedDemo').onclick = ()=>{
+      const now = Date.now();
+      const addH = h => new Date(now + h*3600*1000).toISOString().slice(0,16);
+      const demoDrivers = [
+        {driverName:'Anand',driverContact:'+91 98******21',vehicleType:'Mini Truck',capacityKg:1200,fromDistrict:'Ernakulam',toDistrict:'Thrissur',departStart:addH(2),returnEnd:addH(10),distanceKm:85,coldChain:'no',notes:'Can load with ramp'},
+        {driverName:'Sneha',driverContact:'+91 99******88',vehicleType:'Pickup',capacityKg:600,fromDistrict:'Kollam',toDistrict:'Thiruvananthapuram',departStart:addH(1),returnEnd:addH(6),distanceKm:72,coldChain:'no',notes:''},
+        {driverName:'Faisal',driverContact:'+91 97******54',vehicleType:'Reefer',capacityKg:1500,fromDistrict:'Kozhikode',toDistrict:'Ernakulam',departStart:addH(4),returnEnd:addH(20),distanceKm:190,coldChain:'yes',notes:'-15°C capable'}
+      ].map(x=>({id:id(),...x}));
+      drivers = demoDrivers.concat(drivers);
+      save(); renderDrivers(); renderMatches();
+    };
+
+    $('#calcBtn').onclick = ()=>{
+      const veh = $('#calcVehicle').value;
+      const km = Number($('#calcDistance').value||0);
+      const back = $('#calcReturn').value==='yes';
+      const res = estimatePrice(veh, km, back);
+      const w = Number($('#calcWeight').value||0);
+      $('#calcOut').innerHTML = `Price ~ ₹<b>${Math.round(res.price)}</b> • Driver cost ~ ₹<b>${Math.round(res.driverCost)}</b> • Profit ~ ₹<b>${Math.round(res.profit)}</b> <span class="help">(for ${veh}, ${km}km${back?', return':''}, ${w}kg load)</span>`;
+    };
+
+    // ------- Boot ---------
+    fillDistricts();
+    renderDrivers();
+    renderShipments();
+    renderMatches();
+  </script>
+</body>
+</html>
